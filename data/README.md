@@ -7,7 +7,7 @@ Préparer le dataset Jigsaw pour un fine-tuning multi-label de RoBERTa-base (tox
 
 ### Notebook source
 Le pipeline ci-dessous correspond au notebook :
-- Preprocessing (3).ipynb
+- Preprocessing.ipynb
 Colab : <https://colab.research.google.com/drive/1iJzsCBySAuASluRE11AszVhbze3TOiJH?usp=sharing>
 
 ### Données en entrée (raw)
