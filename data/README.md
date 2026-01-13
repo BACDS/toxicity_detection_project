@@ -20,21 +20,21 @@ Encodage de lecture : utf-8-sig (compatible accents + BOM).
 
 ### Étapes réalisées
 
-1) Installation / imports (notebook)
+#### 1) Installation / imports (notebook)
 Le notebook installe et importe plusieurs packages (unidecode, emoji, gensim, spacy, etc.). Pour ce projet, seuls unidecode/emoji/re sont réellement nécessaires au nettoyage texte ; gensim/spacy ne sont pas utilisés pour produire les CSV finaux.
 
-2) Chargement et assemblage des jeux
+#### 2) Chargement et assemblage des jeux
 - Chargement de train.csv, test.csv et test_labels.csv depuis Google Drive.
 - Fusion du test avec ses labels via un merge sur la colonne id : combined = merge(test, test_labels, on="id").
 - Filtrage des lignes non annotées du test : suppression des exemples où toxic == -1.
 
-3) Contrôle qualité (sanity checks)
+#### 3) Contrôle qualité (sanity checks)
 Fonctions de validation destinées à éviter des erreurs lors de la tokenisation :
 - détection de valeurs None/NaN,
 - vérification du type (string),
 - détection de textes vides (ou uniquement espaces).
 
-4) Nettoyage texte : filter_text_v3 (pipeline principal)
+#### 4) Nettoyage texte : filter_text_v3 (pipeline principal)
 Le notebook définit une fonction de nettoyage “complet” orientée robustesse et anti-obfuscation. Les opérations visibles dans le notebook incluent notamment :
 - suppression d’URLs (http/https/www),
 - suppression de balises HTML,
@@ -50,12 +50,12 @@ Le notebook définit une fonction de nettoyage “complet” orientée robustess
 
 Tests manuels inclus dans le notebook sur des exemples (URLs, HTML, emojis, obfuscation).
 
-5) Application du nettoyage + filtrage final
+#### 5) Application du nettoyage + filtrage final
 - Application du nettoyage au champ comment_text sur train et sur combined (test+labels).
 - Suppression des lignes dont comment_text devient vide après nettoyage (train et test).
 - Re-exécution des contrôles qualité après nettoyage.
 
-6) Export des fichiers “processed”
+#### 6) Export des fichiers “processed”
 Les sorties sont écrites sur Google Drive :
 
 - train_processed.csv
