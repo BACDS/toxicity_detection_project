@@ -129,5 +129,6 @@ Potential extensions include bias analysis, model compression, deployment-orient
 
 - **Nourhene NOUARI**
 - **Balthasar SAUBOT**
+- **Oumyma NOUARI**
 
 ESIEA – Natural Language Processing & Generative AI
