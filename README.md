@@ -1,19 +1,19 @@
-# Toxicity Detection – NLP & Generative AI Final Project
+# Détection de toxicité – Projet final NLP & IA générative
 
-This repository contains a complete machine learning system for **multi-label toxicity detection in text**, developed as part of the *Natural Language Processing – Final Project*.
+Ce dépôt contient un **système complet de machine learning pour la détection multi-label de toxicité dans le texte**, développé dans le cadre du *projet final de Traitement Automatique du Langage Naturel (NLP)*.
 
-The project is based on the **Google Jigsaw Toxic Comment Classification dataset** and aims to design an almost production-ready ML system, going beyond simple model training by addressing **evaluation, latency, explainability, robustness, and reproducibility**.
+Le projet s’appuie sur le **jeu de données Google Jigsaw – Toxic Comment Classification** et vise à concevoir un système de ML **quasi prêt pour la production**, allant bien au-delà d’un simple entraînement de modèle, en abordant notamment les aspects suivants : **évaluation, latence, explicabilité, robustesse et reproductibilité**.
 
 ---
 
-## Project overview
+## Présentation du projet
 
-Online toxicity detection is a challenging NLP task due to:
-- strong class imbalance,
-- context-dependent interpretations (irony, sarcasm, quotations),
-- deliberate obfuscation strategies used to bypass moderation systems.
+La détection de la toxicité en ligne est une tâche NLP complexe en raison de :
+- un fort déséquilibre des classes,
+- des interprétations dépendantes du contexte (ironie, sarcasme, citations),
+- des stratégies d’obfuscation délibérées utilisées pour contourner les systèmes de modération.
 
-In this project, toxicity is modeled as a **multi-label classification problem**, where a single comment can simultaneously belong to several categories:
+Dans ce projet, la toxicité est modélisée comme un **problème de classification multi-label**, où un même commentaire peut appartenir simultanément à plusieurs catégories :
 - `toxic`
 - `severe_toxic`
 - `obscene`
@@ -21,114 +21,110 @@ In this project, toxicity is modeled as a **multi-label classification problem**
 - `insult`
 - `identity_hate`
 
-Two main modeling approaches are explored and compared:
-1. A **Large Language Model (LLM) baseline** used in zero-shot inference.
-2. A **fine-tuned RoBERTa-base model** trained specifically on the dataset.
+Deux approches de modélisation principales sont explorées et comparées :
+1. Un **Large Language Model (LLM)** utilisé comme baseline en zero-shot.
+2. Un **modèle RoBERTa-base fine-tuné**, entraîné spécifiquement sur le jeu de données.
 
 ---
 
-## Repository structure
+## Structure du dépôt
 
 ```text
 toxicity_detection_project/
 ├── data/
-│   └── processed/              # Preprocessed training and test datasets
-├── LLM_inference/              # LLM baseline inference (Mistral 7B)
-├── Fine_tuning_RoBERTa-base/    # RoBERTa fine-tuning, inference & analysis
-├── README.md                   # Project overview (this file)
-```
+│   └── processed/              # Jeux de données prétraités (entraînement et test)
+├── LLM_inference/              # Inférence baseline avec LLM (Mistral 7B)
+├── Fine_tuning_RoBERTa-base/    # Fine-tuning, inférence et analyses RoBERTa
+├── README.md                   # Présentation du projet
 
+## Méthodologie
 
-Each major component of the system is isolated in its own directory to ensure clarity and reproducibility.
+Le projet suit le pipeline méthodologique suivant :
 
----
+### 1. Prétraitement des données
+- Nettoyage et normalisation du texte
+- Gestion des schémas d’obfuscation (leet speak, emojis, substitutions par symboles)
+- Tokenisation à l’aide des tokenizers Hugging Face
 
-## Methodology
+### 2. Baseline LLM
+- Classification multi-label en zero-shot à l’aide d’un modèle **Mistral 7B Instruct** quantifié
+- Prompting strict basé sur un format JSON afin de garantir des sorties facilement exploitables
+- Évaluation sur un sous-ensemble déterministe du jeu de test
 
-The project follows the workflow below:
+### 3. Fine-tuning de RoBERTa-base
+- Modélisation de la tâche comme une classification de séquences multi-label
+- Utilisation d’une fonction de perte pondérée pour gérer le déséquilibre des classes
+- Optimisation des hyperparamètres via **Optuna**
 
-1. **Data preprocessing**
-   - Text cleaning and normalization
-   - Handling of obfuscation patterns (leet speak, emojis, symbol substitutions)
-   - Tokenization using Hugging Face tokenizers
+### 4. Évaluation et comparaison
+- Métriques de performance : **macro-F1, micro-F1 et F1 pondéré**
+- Mesures détaillées de latence d’inférence
+- Comparaison directe entre la baseline LLM et le modèle RoBERTa fine-tuné
 
-2. **LLM baseline**
-   - Zero-shot multi-label classification using a quantized Mistral 7B Instruct model
-   - Strict JSON-based prompting to ensure parsable outputs
-   - Evaluation on a deterministic subset of the test set
+### 5. Explicabilité
+- Analyse des attributions au niveau des tokens à l’aide de **Integrated Gradients (Captum)**
 
-3. **Fine-tuning RoBERTa-base**
-   - Multi-label sequence classification
-   - Weighted loss to address class imbalance
-   - Hyperparameter optimization using Optuna
-
-4. **Evaluation & comparison**
-   - Performance metrics (macro-F1, micro-F1, weighted F1)
-   - Detailed latency measurements
-   - Comparison between LLM baseline and fine-tuned model
-
-5. **Model explainability**
-   - Token-level attribution using Integrated Gradients (Captum)
-
-6. **Robustness analysis**
-   - Jailbreaking and obfuscation experiments to assess model resilience
+### 6. Analyse de robustesse
+- Expériences de jailbreaking
+- Tests d’obfuscation afin d’évaluer la résilience des modèles face à des attaques adversariales simples
 
 ---
 
-## Reproducibility
+## Reproductibilité
 
-All experiments were conducted with:
-- Fixed random seed (`seed = 42`)
-- Deterministic sampling for dataset subsets
-- Consistent preprocessing and tokenization configurations
+Toutes les expériences ont été conduites avec :
+- une graine aléatoire fixe (`seed = 42`),
+- un échantillonnage déterministe des sous-ensembles de données,
+- des configurations cohérentes de prétraitement et de tokenisation.
 
-Hardware and execution environment details are documented in the project report.
+Les détails matériels ainsi que l’environnement d’exécution sont documentés dans le rapport final du projet.
 
 ---
 
-## How to use this repository
+## Utilisation du dépôt
 
-This repository is organized around **Jupyter notebooks**, each dedicated to a specific stage of the pipeline.
+Ce dépôt est organisé autour de **notebooks Jupyter**, chacun correspondant à une étape spécifique du pipeline.
 
-- To explore the **LLM baseline**, see:  
+- Pour explorer la **baseline LLM** :  
   `LLM_inference/`
 
-- To reproduce **RoBERTa fine-tuning and inference**, see:  
+- Pour reproduire le **fine-tuning et l’inférence de RoBERTa** :  
   `Fine_tuning_RoBERTa-base/`
 
-- Preprocessed datasets are available in:  
+- Les jeux de données prétraités sont disponibles dans :  
   `data/processed/`
 
-Each folder contains a dedicated README explaining how to run the corresponding notebooks.
+Chaque dossier contient un README dédié expliquant comment exécuter les notebooks associés.
 
 ---
 
-## Results (high-level)
+## Résultats (vue d’ensemble)
 
-- The LLM baseline achieves high accuracy but poor recall on rare toxic classes and suffers from high latency.
-- The fine-tuned RoBERTa model significantly improves F1-scores across all toxicity labels while being orders of magnitude faster at inference time.
-- Explainability analyses confirm that the model relies on linguistically meaningful toxicity cues.
-- Jailbreaking experiments highlight remaining vulnerabilities and motivate future robustness improvements.
+- La baseline LLM obtient une bonne précision globale mais présente un rappel faible pour les classes toxiques rares ainsi qu’une latence élevée.
+- Le modèle RoBERTa fine-tuné améliore significativement les scores F1 sur l’ensemble des catégories de toxicité, tout en étant **beaucoup plus rapide à l’inférence**.
+- Les analyses d’explicabilité montrent que le modèle s’appuie sur des indices linguistiques pertinents liés à la toxicité.
+- Les expériences de jailbreaking révèlent des vulnérabilités persistantes, ouvrant la voie à de futures améliorations.
 
-Detailed results, figures, and analyses are provided in the final project report.
-
----
-
-## Limitations and future work
-
-While the system performs well, several limitations remain:
-- sensitivity to rare and emerging obfuscation patterns,
-- absence of explicit fairness evaluation across demographic groups,
-- lack of calibration for decision thresholds depending on moderation policies.
-
-Potential extensions include bias analysis, model compression, deployment-oriented optimizations, and adversarial training strategies.
+Les résultats détaillés, graphiques et analyses sont présentés dans le rapport final du projet.
 
 ---
 
-## Authors
+## Limites et perspectives
 
-- **Nourhene NOUARI**
+Malgré de bonnes performances, certaines limites subsistent :
+- une sensibilité aux schémas d’obfuscation rares ou émergents,
+- l’absence d’évaluation explicite de l’équité entre groupes démographiques,
+- un manque de calibration des seuils de décision selon les politiques de modération.
+
+Les travaux futurs pourraient inclure l’analyse des biais, la compression de modèles, des optimisations pour le déploiement ainsi que des stratégies d’entraînement adversarial.
+
+---
+
+## Auteurs
+
+- **Nourhene MEKHMOUKH**
 - **Balthasar SAUBOT**
 - **Oumyma NOUARI**
 
-ESIEA – Natural Language Processing & Generative AI
+ESIEA – Traitement Automatique du Langage Naturel & Intelligence Artificielle Générative
+
