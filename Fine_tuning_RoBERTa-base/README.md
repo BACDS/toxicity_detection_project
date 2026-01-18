@@ -1,3 +1,5 @@
+# Fine-tuning de RoBERTa-base – Toxicity detection
+
 Ce dossier contient l’ensemble des notebooks et scripts relatifs au **fine-tuning du modèle RoBERTa-base** pour la **détection de toxicité multi-label** sur le dataset Google Jigsaw.
 
 Contrairement à la baseline LLM utilisée en zero-shot, ce modèle est **entraîné spécifiquement sur la tâche**, avec pour objectif d’améliorer significativement les performances de classification tout en garantissant un **temps d’inférence compatible avec un usage en production**.
