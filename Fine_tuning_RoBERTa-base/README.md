@@ -78,7 +78,7 @@ Le notebook couvre toutes les étapes : préparation des données, tokenisation,
 
 ---
 
-## 🛠️ Dépendances
+##  Dépendances
 
 ```bash
 pip install -U ray[tune] wandb transformers datasets accelerate scikit-learn optuna matplotlib
