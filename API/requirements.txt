@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+torch
+transformers
+numpy
+pydantic
+unidecode
+emoji
+langdetect
+scikit-learn
+requests
+pandas
