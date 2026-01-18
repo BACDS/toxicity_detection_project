@@ -1,84 +1,142 @@
-# Fine-tuning & Inference avec RoBERTa
+Ce dossier contient l’ensemble des notebooks et scripts relatifs au **fine-tuning du modèle RoBERTa-base** pour la **détection de toxicité multi-label** sur le dataset Google Jigsaw.
 
-Ce projet présente un pipeline complet de **fine-tuning** et d’**inférence** d’un modèle **RoBERTa** pour une tâche de **classification multi-labels** (ex. détection de toxicité dans des textes).
-
-Le notebook couvre toutes les étapes : préparation des données, tokenisation, entraînement avec optimisation d’hyperparamètres, sauvegarde du modèle et inférence finale.
+Contrairement à la baseline LLM utilisée en zero-shot, ce modèle est **entraîné spécifiquement sur la tâche**, avec pour objectif d’améliorer significativement les performances de classification tout en garantissant un **temps d’inférence compatible avec un usage en production**.
 
 ---
 
-##  Objectifs du notebook
+## Objectifs
 
-- Fine-tuner un modèle `roberta-base` pour une tâche de classification multi-labels  
-- Optimiser les hyperparamètres d’entraînement  
-- Évaluer les performances du modèle  
-- Sauvegarder et réutiliser le modèle pour l’inférence  
+Les objectifs de cette partie du projet sont les suivants :
 
----
-
-##  Modèle
-
-- **Base model** : `roberta-base`
-- **Type de tâche** : Classification multi-labels
-- **Framework** : Hugging Face `transformers`
-- **Accélération** : `accelerate`
+- entraîner un modèle Transformer spécialisé pour la détection de toxicité,
+- gérer explicitement le **déséquilibre des classes**,
+- optimiser les hyperparamètres d’entraînement,
+- comparer les performances avec une baseline LLM,
+- analyser le comportement du modèle à l’aide de méthodes d’interprétabilité,
+- mesurer précisément les temps de latence à l’inférence.
 
 ---
 
-##  Contenu du notebook
+## Modèle utilisé
 
-1. **Installation des dépendances**
-   - `transformers`
-   - `datasets`
-   - `accelerate`
-   - `optuna`
-   - `ray[tune]`
-   - `wandb`
+- **Architecture** : RoBERTa-base  
+- **Framework** : Hugging Face Transformers  
+- **Type de tâche** : classification de séquence multi-label  
+- **Sortie** : un logit par label de toxicité  
 
-2. **Configuration**
-   - Imports
-   - Fixation du seed pour la reproductibilité
+Les six labels prédits sont :
+- `toxic`
+- `severe_toxic`
+- `obscene`
+- `threat`
+- `insult`
+- `identity_hate`
 
-3. **Chargement des données**
-   - Jeux de données train / test
-   - Préparation des labels multi-labels
-
-4. **Estimation de la longueur maximale (`MAX_LEN`)**
-   - Calcul basé sur le 95e percentile des longueurs tokenisées
-
-5. **Split train / validation**
-   - Stratification via une variable binaire (présence d’au moins un label positif)
-
-6. **Tokenisation**
-   - Tokenisation par batch
-   - Sauvegarde du dataset tokenisé sur disque pour éviter les crashes mémoire
-
-7. **Entraînement**
-   - Fine-tuning de RoBERTa
-   - Optimisation des hyperparamètres :
-     - learning rate
-     - batch size
-     - nombre d’epochs
-   - Pruning des essais non performants
-   - Suivi avec Weights & Biases
-
-8. **Entraînement final**
-   - Réutilisation des meilleurs hyperparamètres
-   - Sauvegarde du modèle entraîné
-
-9. **Inférence**
-   - Prédictions sur le jeu de test
-   - Post-traitement des sorties du modèle
+La couche de sortie est configurée pour une **Binary Cross-Entropy avec logits**, adaptée aux problèmes multi-label.
 
 ---
 
-##  Métriques
+## Prétraitement et tokenisation
 
-- **F1-score** (macro et/ou micro)
-- Évaluation avec `scikit-learn`
+Les textes utilisés pour l’entraînement et l’inférence sont issus du pipeline de prétraitement commun au projet :
+
+- nettoyage et normalisation des textes,
+- gestion des formes d’obfuscation (leet speak, symboles, emojis),
+- tokenisation à l’aide du tokenizer Hugging Face associé à RoBERTa.
+
+Les séquences sont tronquées ou paddées à une **longueur maximale de 256 tokens**, valeur choisie afin de couvrir environ 95 % des exemples positifs du dataset.
 
 ---
 
-##  Dépendances
+## Gestion du déséquilibre des classes
+
+Le dataset Jigsaw présente un **fort déséquilibre entre les labels**, certains étant extrêmement rares (par exemple `threat` ou `identity_hate`).
+
+Afin de limiter ce biais, la fonction de perte utilisée lors de l’entraînement est une **Binary Cross-Entropy pondérée**, où chaque label est associé à un poids proportionnel à sa fréquence dans le jeu d’entraînement.
+
+Cette pondération permet :
+- de pénaliser davantage les erreurs sur les classes rares,
+- d’améliorer le rappel sans dégrader excessivement la précision.
+
+---
+
+## Entraînement et optimisation des hyperparamètres
+
+L’entraînement est réalisé à l’aide de l’API `Trainer` de Hugging Face.
+
+Une **recherche d’hyperparamètres** est effectuée avec **Optuna**, en se concentrant sur :
+- le *learning rate*,
+- la *batch size*.
+
+La sélection du meilleur modèle repose sur le **F1-score pondéré**, métrique principale du projet.
+
+Les autres hyperparamètres (optimiseur, scheduler, nombre d’époques, seed) sont fixés afin de garantir la reproductibilité.
+
+---
+
+## Inférence et évaluation
+
+Après le fine-tuning, le modèle est évalué sur :
+
+- un **sous-ensemble de test de 2 000 exemples** (identique à celui utilisé pour la baseline LLM),
+- l’**ensemble complet du jeu de test**.
+
+Les métriques calculées incluent :
+- accuracy,
+- F1-macro,
+- F1-micro,
+- F1 pondéré,
+- F1-score par label.
+
+Cette double évaluation permet :
+- une comparaison équitable avec le LLM,
+- une estimation plus fiable des performances globales du modèle.
+
+---
+
+## Mesure des latences
+
+Les temps d’inférence sont mesurés en conditions proches d’un usage API :
+
+- `batch_size = 1`,
+- inférence exemple par exemple.
+
+Les statistiques suivantes sont reportées :
+- moyenne,
+- médiane,
+- percentiles (p95, p99),
+- minimum et maximum.
+
+Ces mesures permettent de comparer directement la **latence du modèle fine-tuné** à celle de la baseline LLM.
+
+---
+
+## Interprétabilité du modèle
+
+Afin de mieux comprendre les décisions du modèle, une analyse d’interprétabilité est menée à l’aide de **Layer Integrated Gradients** (Captum).
+
+Cette méthode permet :
+- d’identifier les tokens ayant le plus d’influence sur chaque label,
+- de vérifier que le modèle s’appuie sur des signaux linguistiques plausibles,
+- de détecter d’éventuels comportements indésirables ou biais lexicaux.
+
+Les attributions sont agrégées sur plusieurs exemples afin d’obtenir une vision globale du comportement du modèle.
+
+---
+
+## Reproductibilité
+
+Toutes les expériences sont réalisées avec :
+
+- une graine fixe (`seed = 42`),
+- des splits déterministes,
+- des configurations d’entraînement et d’inférence constantes.
+
+Les résultats obtenus peuvent ainsi être reproduits à partir de ce dossier.
+
+---
+
+## Dépendances
 
 ```bash
-pip install -U ray[tune] wandb transformers datasets accelerate scikit-learn optuna matplotlib
+pip install torch transformers datasets accelerate scikit-learn optuna matplotlib captum
