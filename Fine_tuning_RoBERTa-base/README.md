@@ -6,7 +6,7 @@ Le notebook couvre toutes les étapes : préparation des données, tokenisation,
 
 ---
 
-## 🎯 Objectifs du notebook
+##  Objectifs du notebook
 
 - Fine-tuner un modèle `roberta-base` pour une tâche de classification multi-labels  
 - Optimiser les hyperparamètres d’entraînement  
@@ -15,7 +15,7 @@ Le notebook couvre toutes les étapes : préparation des données, tokenisation,
 
 ---
 
-## 🧠 Modèle
+##  Modèle
 
 - **Base model** : `roberta-base`
 - **Type de tâche** : Classification multi-labels
@@ -24,7 +24,7 @@ Le notebook couvre toutes les étapes : préparation des données, tokenisation,
 
 ---
 
-## 📂 Contenu du notebook
+##  Contenu du notebook
 
 1. **Installation des dépendances**
    - `transformers`
@@ -71,7 +71,7 @@ Le notebook couvre toutes les étapes : préparation des données, tokenisation,
 
 ---
 
-## 📊 Métriques
+##  Métriques
 
 - **F1-score** (macro et/ou micro)
 - Évaluation avec `scikit-learn`
