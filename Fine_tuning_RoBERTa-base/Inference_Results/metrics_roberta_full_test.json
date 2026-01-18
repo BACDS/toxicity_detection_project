@@ -1,0 +1,48 @@
+{
+  "dataset": "full_test",
+  "n": 63956,
+  "model_dir": "/content/drive/MyDrive/nlp/roberta-jigsaw-finetuned_optuna_best",
+  "threshold": 0.5,
+  "max_len": 256,
+  "infer_batch_for_probs": 128,
+  "time_probs_total_s": 866.5815085550003,
+  "time_probs_throughput_texts_per_s": 73.80263641517668,
+  "metrics": {
+    "f1_micro": 0.6188581518540318,
+    "f1_macro": 0.552134135694199,
+    "f1_weighted": 0.6249111616269248,
+    "f1_per_label": {
+      "toxic": 0.6382100212029908,
+      "severe_toxic": 0.33766233766233766,
+      "obscene": 0.6374630987524997,
+      "threat": 0.5136298421807748,
+      "insult": 0.6422729229444684,
+      "identity_hate": 0.5435665914221219
+    },
+    "subset_accuracy": 0.8440646694602539,
+    "support_pos_per_label": {
+      "toxic": 6090,
+      "severe_toxic": 367,
+      "obscene": 3691,
+      "threat": 211,
+      "insult": 3427,
+      "identity_hate": 712
+    }
+  },
+  "latency_batch1": {
+    "lat_mean_s": 0.009581061288245462,
+    "lat_median_s": 0.008426498999597243,
+    "lat_p95_s": 0.01457312849970549,
+    "lat_p99_s": 0.016745870400427517,
+    "lat_min_s": 0.006860254000457644,
+    "lat_max_s": 0.039525586999843654,
+    "throughput_texts_per_s": 104.36212235773013,
+    "n_latency": 63956,
+    "total_time_s": 612.8277056380002,
+    "batch": 1
+  },
+  "outputs": {
+    "predictions_csv": "/content/drive/MyDrive/nlp/inference_roberta/preds_roberta_full_test.csv",
+    "metrics_json": "/content/drive/MyDrive/nlp/inference_roberta/metrics_roberta_full_test.json"
+  }
+}
