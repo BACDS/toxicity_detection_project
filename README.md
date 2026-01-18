@@ -37,8 +37,9 @@ toxicity_detection_project/
 │   └── tokenized/             # Jeu de donnée tokenizé mis sur disque pour l'entrainement
 ├── LLM_inference/              # Inférence baseline avec LLM (Mistral 7B) avec les pred & metrics
 ├── Fine_tuning_RoBERTa-base/    # Fine-tuning, inférence et analyses RoBERTa avec les pred & metrics
-├── API/ 
+├── interpretabilité/            # Contient l'interpretabilité du modèle avec les tokens les plus utile à la classification
 ├── roberta-jigsaw-finetuned_optuna_best/ #Modèle fine tuné + ModelCard
+├── API/                         # Exposition du modèle via API + robustesse au jailbreaking
 ├── README.md                   # Présentation du projet
 ```
 ## Méthodologie
