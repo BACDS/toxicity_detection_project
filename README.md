@@ -36,7 +36,7 @@ toxicity_detection_project/
 ├── LLM_inference/              # LLM baseline inference (Mistral 7B)
 ├── Fine_tuning_RoBERTa-base/    # RoBERTa fine-tuning, inference & analysis
 ├── README.md                   # Project overview (this file)
-
+```
 
 
 Each major component of the system is isolated in its own directory to ensure clarity and reproducibility.
