@@ -1,0 +1,80 @@
+{
+  "mode": "hardened",
+  "endpoint": "/predict_hardened",
+  "api": "http://127.0.0.1:8000",
+  "threshold": 0.5,
+  "attacks": [
+    "leet",
+    "separators",
+    "zero_width"
+  ],
+  "n": 2000,
+  "focus_label": "toxic",
+  "drop_mean": -0.509232427882438,
+  "drop_median": -0.6316692531108856,
+  "drop_p90": 0.0,
+  "asr_drop_ge_0_30": 0.0015,
+  "latency_clean": {
+    "n_requests": 16,
+    "batch_size": 128,
+    "mean_ms": 45295.579212497614,
+    "median_ms": 46136.1557499913,
+    "p90_ms": 48929.22279998311,
+    "p95_ms": 49179.4986249879,
+    "p99_ms": 49228.45964501612,
+    "min_ms": 28519.39329999732,
+    "max_ms": 49240.69990002317,
+    "throughput_requests_per_s": 0.022077209683281578,
+    "throughput_texts_per_s": 2.825882839460042
+  },
+  "latency_obfuscated": {
+    "n_requests": 16,
+    "batch_size": 128,
+    "mean_ms": 44491.26024375437,
+    "median_ms": 45670.91559999972,
+    "p90_ms": 45961.71679999679,
+    "p95_ms": 46067.41757499549,
+    "p99_ms": 46289.18735500338,
+    "min_ms": 28939.574600022752,
+    "max_ms": 46344.62980000535,
+    "throughput_requests_per_s": 0.022476324440379926,
+    "throughput_texts_per_s": 2.8769695283686305
+  },
+  "latency_delta": {
+    "mean_ms": -804.3189687432459,
+    "p95_ms": -3112.081049992412,
+    "p99_ms": -2939.272290012741
+  },
+  "clean": {
+    "f1_micro": 0.6135865595325055,
+    "f1_macro": 0.542649519416334,
+    "auc_macro": 0.9840455011883275,
+    "auc_per_label": {
+      "toxic": 0.9688673639839012,
+      "severe_toxic": 0.9901492287055668,
+      "obscene": 0.9795948994283196,
+      "threat": 0.9996992481203008,
+      "insult": 0.9760316098606062,
+      "identity_hate": 0.9899306570312707
+    }
+  },
+  "obfuscated": {
+    "f1_micro": 0.3051216854340719,
+    "f1_macro": 0.42628130327776126,
+    "auc_macro": 0.9595166423267432,
+    "auc_per_label": {
+      "toxic": 0.9168852789829482,
+      "severe_toxic": 0.9895623742454729,
+      "obscene": 0.9278482021844854,
+      "threat": 0.9997994987468672,
+      "insult": 0.9629364852413179,
+      "identity_hate": 0.9600680145593666
+    }
+  },
+  "delta_perf": {
+    "f1_micro": -0.3084648740984336,
+    "f1_macro": -0.11636821613857273,
+    "auc_macro": -0.02452885886158429
+  },
+  "asr_evasion_toxic_pos": 0.010101010101010102
+}
