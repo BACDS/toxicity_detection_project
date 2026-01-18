@@ -31,10 +31,14 @@ Deux approches de modélisation principales sont explorées et comparées :
 
 ```text
 toxicity_detection_project/
-├── data/
+├── data/                 
 │   └── processed/              # Jeux de données prétraités (entraînement et test)
-├── LLM_inference/              # Inférence baseline avec LLM (Mistral 7B)
-├── Fine_tuning_RoBERTa-base/    # Fine-tuning, inférence et analyses RoBERTa
+│   └── raw/                   # Jeux de donnée brut
+│   └── tokenized/             # Jeu de donnée tokenizé mis sur disque pour l'entrainement
+├── LLM_inference/              # Inférence baseline avec LLM (Mistral 7B) avec les pred & metrics
+├── Fine_tuning_RoBERTa-base/    # Fine-tuning, inférence et analyses RoBERTa avec les pred & metrics
+├── API/ 
+├── roberta-jigsaw-finetuned_optuna_best/ #Modèle fine tuné + ModelCard
 ├── README.md                   # Présentation du projet
 ```
 ## Méthodologie
@@ -86,15 +90,23 @@ Les détails matériels ainsi que l’environnement d’exécution sont document
 Ce dépôt est organisé autour de **notebooks Jupyter**, chacun correspondant à une étape spécifique du pipeline.
 
 - Pour explorer la **baseline LLM** :  
-  `LLM_inference/`
+  `LLM_inference/LLM_inference.ipynb`
 
 - Pour reproduire le **fine-tuning et l’inférence de RoBERTa** :  
-  `Fine_tuning_RoBERTa-base/`
+  `Fine_tuning_RoBERTa-base/Fine_tuning&Inference.ipynb`
 
 - Les jeux de données prétraités sont disponibles dans :  
-  `data/processed/`
+  `data/processed/Preprocessing.ipynb`
+
+- l'analyse du jeu de donnée brut avant traitement : 
+  `data/Analyse_du_dataset.ipynb`
+
+- l'interpretabilité du modèle fine tune :
+  `interpretabilité/Explainability.ipynb`
 
 Chaque dossier contient un README dédié expliquant comment exécuter les notebooks associés.
+
+Seul le dossier API n'utilise pas de jupyter, pour son utilisation, veuillez consulter son README.
 
 ---
 
@@ -119,19 +131,6 @@ Malgré de bonnes performances, certaines limites subsistent :
 Les travaux futurs pourraient inclure l’analyse des biais, la compression de modèles, des optimisations pour le déploiement ainsi que des stratégies d’entraînement adversarial.
 
 ---
-
-## API — RoBERTa Toxicity (FastAPI)
-
-Une API FastAPI expose le modèle RoBERTa fine-tuné pour la détection multi-label de toxicité. Elle propose les endpoints suivants :
-
-- `GET /health` : état du service  
-- `GET /labels` : liste des labels  
-- `POST /predict` : inférence standard  
-- `POST /predict_hardened` : inférence robustifiée contre l’obfuscation  
-- `POST /debug_normalize` : visualiser la normalisation d’un texte  
-
-Swagger : `http://127.0.0.1:8000/docs`
-___
 
 ## Auteurs
 
