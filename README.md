@@ -36,7 +36,7 @@ toxicity_detection_project/
 ├── LLM_inference/              # Inférence baseline avec LLM (Mistral 7B)
 ├── Fine_tuning_RoBERTa-base/    # Fine-tuning, inférence et analyses RoBERTa
 ├── README.md                   # Présentation du projet
-
+```
 ## Méthodologie
 
 Le projet suit le pipeline méthodologique suivant :
