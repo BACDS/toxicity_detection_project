@@ -29,12 +29,13 @@ Two main modeling approaches are explored and compared:
 
 ## Repository structure
 
+```text
 toxicity_detection_project/
 ├── data/
-│ └── processed/ # Preprocessed training and test datasets
-├── LLM_inference/ # LLM baseline inference (Mistral 7B)
-├── Fine_tuning_RoBERTa-base/ # RoBERTa fine-tuning, inference & analysis
-├── README.md # Project overview (this file)
+│   └── processed/              # Preprocessed training and test datasets
+├── LLM_inference/              # LLM baseline inference (Mistral 7B)
+├── Fine_tuning_RoBERTa-base/    # RoBERTa fine-tuning, inference & analysis
+├── README.md                   # Project overview (this file)
 
 
 
