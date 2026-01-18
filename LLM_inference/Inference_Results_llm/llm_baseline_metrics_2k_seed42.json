@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "labels": [
+    "toxic",
+    "severe_toxic",
+    "obscene",
+    "threat",
+    "insult",
+    "identity_hate"
+  ],
+  "files": {
+    "predictions_csv": "/content/drive/MyDrive/nlp/llm_baseline/llm_preds_sample_2k_seed42.csv",
+    "test_labels_csv": "/content/drive/MyDrive/nlp/data/test_labels_processed.csv"
+  },
+  "n_eval": 1711,
+  "metrics": {
+    "f1_micro": 0.18397626112759644,
+    "f1_macro": 0.12211189252066738,
+    "f1_pos_weighted": 0.17698713556480497,
+    "f1_weighted_sklearn": 0.17698713556480497,
+    "subset_accuracy": 0.8971361776738749,
+    "f1_per_label": {
+      "toxic": 0.22093023255813954,
+      "severe_toxic": 0.0,
+      "obscene": 0.05555555555555555,
+      "threat": 0.25,
+      "insult": 0.20618556701030927,
+      "identity_hate": 0.0
+    },
+    "positives_per_label": {
+      "toxic": 63,
+      "severe_toxic": 0,
+      "obscene": 26,
+      "threat": 1,
+      "insult": 29,
+      "identity_hate": 3
+    }
+  },
+  "latency": {
+    "n_latency": 1711,
+    "mean_ms": 4281.863353870835,
+    "median_ms": 4118.265689000054,
+    "p95_ms": 4887.132127000086,
+    "p99_ms": 5508.527732100129,
+    "min_ms": 3793.063305000032,
+    "max_ms": 12171.254063999868
+  }
+}
