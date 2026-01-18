@@ -120,6 +120,19 @@ Les travaux futurs pourraient inclure l’analyse des biais, la compression de m
 
 ---
 
+## API — RoBERTa Toxicity (FastAPI)
+
+Une API FastAPI expose le modèle RoBERTa fine-tuné pour la détection multi-label de toxicité. Elle propose les endpoints suivants :
+
+- `GET /health` : état du service  
+- `GET /labels` : liste des labels  
+- `POST /predict` : inférence standard  
+- `POST /predict_hardened` : inférence robustifiée contre l’obfuscation  
+- `POST /debug_normalize` : visualiser la normalisation d’un texte  
+
+Swagger : `http://127.0.0.1:8000/docs`
+___
+
 ## Auteurs
 
 - **Nourhene MEKHMOUKH**
